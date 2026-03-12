@@ -32,9 +32,9 @@ class ChatView extends StatelessWidget {
           children: [
             CircleAvatar(
               backgroundColor: Colors.blueAccent,
-              child: Icon(Icons.smart_toy, color: Colors.white, size: 20),
+              child: Icon(Icons.smart_toy, color: Colors.white, size: 21),
             ),
-            SizedBox(width: 10),
+            SizedBox(width: 11),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
