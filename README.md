@@ -8,30 +8,30 @@
 ![GetX](https://img.shields.io/badge/GetX-State_Management-purple?style=for-the-badge)
 ![AI](https://img.shields.io/badge/AI-Qwen2.5_1.5B-orange?style=for-the-badge)
 
-**একটি পূর্ণাঙ্গ AI Chatbot — Django REST API Backend + Flutter Mobile Frontend**
+**A Full-Stack AI Chatbot — Django REST API Backend + Flutter Mobile Frontend**
 
 </div>
 
 ---
 
-## 📋 সংক্ষিপ্ত বিবরণ
+## 📋 Overview
 
-এই প্রজেক্টে **Qwen 2.5-1.5B** AI মডেল ব্যবহার করে একটি সম্পূর্ণ Chatbot তৈরি করা হয়েছে।
-Backend হিসেবে **Django REST Framework** এবং Mobile Frontend হিসেবে **Flutter + GetX** ব্যবহার করা হয়েছে।
+This project is a fully functional AI Chatbot powered by the **Qwen 2.5-1.5B** language model.
+It uses **Django REST Framework** as the backend API and **Flutter + GetX** as the mobile frontend.
 
 ---
 
 ## ✨ Features
 
-| Feature | বিবরণ |
-|---------|--------|
+| Feature | Description |
+|---------|-------------|
 | 🧠 AI Model | Qwen 2.5-1.5B-Instruct (Local) |
 | 🌐 REST API | Django REST Framework |
 | 📱 Mobile App | Flutter (Android & iOS) |
 | ⚡ State Management | GetX |
-| 💬 Chat History | Multi-turn conversation |
+| 💬 Chat History | Multi-turn conversation support |
 | 🔄 Real-time Response | Streaming support |
-| 🌙 Dark Theme | Beautiful dark UI |
+| 🌙 Dark Theme | Clean and modern dark UI |
 
 ---
 
@@ -73,18 +73,18 @@ Backend হিসেবে **Django REST Framework** এবং Mobile Frontend �
 ## 🛠️ Tech Stack
 
 ### Backend
-| Technology | Version | কাজ |
-|-----------|---------|-----|
+| Technology | Version | Purpose |
+|-----------|---------|---------|
 | Python | 3.11 | Programming Language |
 | Django | 4.x | Web Framework |
 | Django REST Framework | 3.x | API Framework |
 | Transformers | latest | AI Model Library |
-| PyTorch | latest | Deep Learning |
+| PyTorch | latest | Deep Learning Engine |
 | Qwen 2.5-1.5B | Instruct | AI Language Model |
 
 ### Frontend
-| Technology | Version | কাজ |
-|-----------|---------|-----|
+| Technology | Version | Purpose |
+|-----------|---------|---------|
 | Flutter | 3.x | Mobile Framework |
 | Dart | 3.x | Programming Language |
 | GetX | 4.6.6 | State Management |
@@ -96,12 +96,12 @@ Backend হিসেবে **Django REST Framework** এবং Mobile Frontend �
 
 ### ✅ Backend Setup (Django)
 
-**1. Clone করো এবং folder এ যাও**
+**1. Navigate to backend folder**
 ```bash
 cd api_chatbot
 ```
 
-**2. Virtual Environment বানাও**
+**2. Create and activate Virtual Environment**
 ```bash
 python -m venv venv
 
@@ -112,23 +112,23 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-**3. Dependencies Install করো**
+**3. Install dependencies**
 ```bash
 pip install django djangorestframework torch transformers
 ```
 
-**4. Migrations চালাও**
+**4. Run migrations**
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-**5. Server চালাও**
+**5. Start the server**
 ```bash
-# Local
+# Local only
 python manage.py runserver
 
-# Network (Phone থেকে access এর জন্য)
+# Network access (for mobile device)
 python manage.py runserver 0.0.0.0:8000
 ```
 
@@ -136,27 +136,27 @@ python manage.py runserver 0.0.0.0:8000
 
 ### ✅ Frontend Setup (Flutter)
 
-**1. Flutter folder এ যাও**
+**1. Navigate to Flutter folder**
 ```bash
 cd chatbot_app
 ```
 
-**2. Dependencies Install করো**
+**2. Install dependencies**
 ```bash
 flutter pub get
 ```
 
-**3. IP Address ঠিক করো**
+**3. Set your PC IP Address**
 
-`lib/app/services/api_service.dart` খোলো:
+Open `lib/app/services/api_service.dart`:
 ```dart
-// তোমার PC এর IP দাও
+// Replace with your actual PC IP
 static const String baseUrl = 'http://192.168.X.XXX:8000/api';
 ```
 
-> 💡 PC এর IP জানতে: CMD তে `ipconfig` দাও → IPv4 Address দেখো
+> 💡 To find your IP: open CMD → type `ipconfig` → look for IPv4 Address
 
-**4. App চালাও**
+**4. Run the app**
 ```bash
 flutter run
 ```
@@ -165,10 +165,10 @@ flutter run
 
 ## 📡 API Endpoints
 
-| Method | Endpoint | বিবরণ |
-|--------|----------|--------|
-| `GET` | `/api/health/` | Server status check |
-| `POST` | `/api/chat/` | Message পাঠাও, reply নাও |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/health/` | Check server status |
+| `POST` | `/api/chat/` | Send message, get AI reply |
 
 ### Request Example
 ```json
@@ -191,7 +191,7 @@ POST /api/chat/
 
 ---
 
-## 📱 App Screenshots
+## 📱 App UI Preview
 
 ```
 ┌─────────────────────┐
@@ -199,9 +199,9 @@ POST /api/chat/
 │  ● Online           │
 ├─────────────────────┤
 │                     │
-│  ┌───────────────┐  │
-│  │ What is AI?   │  │  ← User Message (Right)
-│  └───────────────┘  │
+│    ┌─────────────┐  │
+│    │ What is AI? │  │  ← User Message (Right)
+│    └─────────────┘  │
 │                     │
 │  ┌───────────────┐  │
 │  │ AI is the     │  │  ← Bot Reply (Left)
@@ -212,7 +212,7 @@ POST /api/chat/
 │  Bot typing... ⏳   │  ← Loading Indicator
 │                     │
 ├─────────────────────┤
-│ [Message লেখো...] ➤│  ← Input Box
+│ [Type a message...] ➤│  ← Input Box
 └─────────────────────┘
 ```
 
@@ -228,7 +228,7 @@ INSTALLED_APPS = [
     'chatbot',
 ]
 
-ALLOWED_HOSTS = ['*']   # Production এ specific IP দাও
+ALLOWED_HOSTS = ['*']   # Use specific IPs in production
 ```
 
 ### Android HTTP Permission
@@ -255,21 +255,21 @@ ALLOWED_HOSTS = ['*']   # Production এ specific IP দাও
 
 ## 🔧 Troubleshooting
 
-| সমস্যা | সমাধান |
-|--------|--------|
-| `ImportError: generate_reply` | `ml_model.py` তে function আছে কিনা দেখো |
-| `Server connect হচ্ছে না` | `runserver 0.0.0.0:8000` দাও, `ALLOWED_HOSTS=['*']` দাও |
-| URL not found | `chatbot_project/urls.py` তে `include('chatbot.urls')` আছে কিনা দেখো |
-| Android HTTP Block | `network_security_config.xml` বানাও |
-| Model load হচ্ছে না | Internet connection চেক করো |
+| Problem | Solution |
+|---------|----------|
+| `ImportError: generate_reply` | Check that `generate_reply` function exists in `ml_model.py` |
+| `Server connect failed` | Use `runserver 0.0.0.0:8000` and set `ALLOWED_HOSTS=['*']` |
+| URL not found | Make sure `include('chatbot.urls')` is in `chatbot_project/urls.py` |
+| Android HTTP blocked | Create `network_security_config.xml` with your IP |
+| Model not loading | Check your internet connection for first-time download |
 
 ---
 
 ## 🔮 Future Plans
 
-- [ ] 🔐 JWT Authentication
-- [ ] 🗄️ Database এ Chat History Save
-- [ ] 🌐 Deploy on Railway/Render
+- [ ] 🔐 JWT Token Authentication
+- [ ] 🗄️ Save Chat History to Database
+- [ ] ☁️ Deploy on Railway / Render
 - [ ] 🔊 Voice Input Support
 - [ ] 🌍 Multi-language Support
 - [ ] 📊 Chat Analytics Dashboard
@@ -297,7 +297,7 @@ MIT License — Free to use and modify
 
 <div align="center">
 
-**⭐ ভালো লাগলে Star দিতে ভুলো না!**
+**⭐ If you found this helpful, give it a Star!**
 
 Made with ❤️ in Bangladesh 🇧🇩
 
